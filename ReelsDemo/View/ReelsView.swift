@@ -9,16 +9,22 @@ import AVKit
 
 // MARK: - Vertical Paging Reels View
 struct ReelsView: View {
-    @StateObject var viewModel: ReelsViewModel
+    @ObservedObject var viewModel: ReelsViewModel
     
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             LazyVStack(spacing: 0) {
                 ForEach(Array(viewModel.players.enumerated()), id: \.offset) { index, player in
+                    
                     ReelPlayerView(player: player)
                         .frame(height: UIScreen.main.bounds.height)
-                        .onAppear { viewModel.play(at: index) }
-                        .onDisappear { player.pause() }
+                        .onAppear {
+                            viewModel.play(at: index)
+                            viewModel.preloadNeighbors(current: index)
+                        }
+                        .onDisappear {
+                            player.pause()
+                        }
                 }
             }
         }
@@ -27,3 +33,5 @@ struct ReelsView: View {
         .ignoresSafeArea()
     }
 }
+
+

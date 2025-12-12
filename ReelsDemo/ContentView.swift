@@ -1,7 +1,7 @@
 import SwiftUI
 
 // MARK: - Usage
-struct ContentView: View {
+struct ContentView: View {    
     var body: some View {
         ReelsView(viewModel: ReelsViewModel())
     }
